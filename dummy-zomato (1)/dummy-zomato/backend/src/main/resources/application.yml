@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/zomato}
+    username: ${SPRING_DATASOURCE_USERNAME:zomato}
+    password: ${SPRING_DATASOURCE_PASSWORD:zomato}
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:none}
+    open-in-view: false
+    properties:
+      hibernate.format_sql: true
+  sql:
+    init:
+      mode: always
+      platform: postgres
+
+logging:
+  level:
+    org.hibernate.SQL: info
